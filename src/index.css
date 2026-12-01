@@ -1,0 +1,51 @@
+/* Design tokens + base styles. Muted tan, square edges, wood used only as trim. */
+:root {
+  --bg: #d8cbb3;        /* muted tan ground */
+  --panel: #e3d8c4;     /* lighter tan surface */
+  --ink: #2a231a;
+  --muted: #6e604c;
+  --line: #b8a685;
+  --wood: #84552f;
+  --wood-dark: #5e3b20;
+  --wood-text: #f3e7d3;
+  --ok: #5b6b35;
+
+  --display: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Wood trim. The textures are replaced at startup by src/lib/woodTexture.ts; these gradients are the fallback. */
+  --wood-h: linear-gradient(180deg, #93623a, #74482a);
+  --wood-v: linear-gradient(90deg, #93623a, #74482a);
+  --wood-tile-h: 256px 128px;
+  --wood-tile-v: 128px 256px;
+  /* Light top/left edge, dark bottom/right edge: reads as a raised piece of wood. */
+  --wood-bevel: inset 1px 1px 0 rgba(255, 228, 190, 0.3), inset -1px -1px 0 rgba(40, 22, 8, 0.5);
+  /* A faint varnish sheen laid over the grain. */
+  --wood-sheen: linear-gradient(180deg, rgba(255, 236, 205, 0.12), rgba(255, 236, 205, 0) 45%, rgba(30, 15, 5, 0.12));
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--wood-dark); outline-offset: 3px; }
+
+.wood {
+  background-color: var(--wood);
+  background-image: var(--wood-sheen), var(--wood-h);
+  background-size: 100% 100%, var(--wood-tile-h);
+  box-shadow: var(--wood-bevel), 0 1px 2px rgba(42, 35, 26, 0.22);
+}

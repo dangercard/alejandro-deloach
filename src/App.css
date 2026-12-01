@@ -1,0 +1,162 @@
+/* Layout: one screen. Fixed left rail (identity + nav) beside a single content panel that swaps views. */
+.frame { min-height: 100%; display: grid; grid-template-columns: 300px 1fr; }
+
+/* ---- Rail ---- */
+.rail { position: relative; padding: 40px 32px 32px 44px; display: flex; flex-direction: column; gap: 36px; border-right: 1px solid var(--line); }
+.rail::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+  background-color: var(--wood);
+  background-image: linear-gradient(90deg, rgba(255, 228, 190, 0.2), rgba(255, 228, 190, 0) 35%, rgba(30, 15, 5, 0) 65%, rgba(30, 15, 5, 0.28)), var(--wood-v);
+  background-size: 100% 100%, var(--wood-tile-v);
+  box-shadow: 1px 0 0 var(--wood-dark), 2px 0 4px rgba(42, 35, 26, 0.2);
+}
+.name { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
+.role { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 8px 0 0; }
+.intro { margin: 18px 0 0; color: var(--muted); font-size: 14px; max-width: 30ch; }
+nav { display: grid; gap: 2px; }
+nav a { display: flex; align-items: center; gap: 12px; padding: 9px 0; font-family: var(--display); font-weight: 500; font-size: 17px; color: var(--muted); text-decoration: none; }
+/* Each tab has its own wood (maple, oak, cherry, walnut; see TAB_WOODS in woodTexture.ts).
+   The plain colors show for a moment until the textures are made. */
+nav a:nth-child(1) { --tab-color: #c9a26c; --tab-img: var(--wood-tab-1, none); }
+nav a:nth-child(2) { --tab-color: #a8743f; --tab-img: var(--wood-tab-2, none); }
+nav a:nth-child(3) { --tab-color: #8e4528; --tab-img: var(--wood-tab-3, none); }
+nav a:nth-child(4) { --tab-color: #5a3a24; --tab-img: var(--wood-tab-4, none); }
+nav a::before {
+  content: ""; width: 18px; height: 8px; opacity: .55;
+  background-color: var(--tab-color);
+  background-image: var(--wood-sheen), var(--tab-img); background-size: 100% 100%, 128px 32px;
+  box-shadow: var(--wood-bevel);
+  transition: width .2s ease, opacity .2s ease;
+}
+nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
+nav a:hover::before { opacity: .85; }
+nav a[aria-current="page"]::before { width: 34px; opacity: 1; }
+.rail-foot { margin-top: auto; display: grid; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.avail { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.avail i { width: 7px; height: 7px; background: var(--ok); display: block; }
+
+/* ---- Main panel ---- */
+.main { min-width: 0; height: 100vh; height: 100dvh; padding: 40px clamp(20px, 4vw, 56px) 32px; display: flex; flex-direction: column; overflow: auto; }
+.view { display: grid; gap: 28px; max-width: 900px; animation: view-in .25s ease both; }
+@keyframes view-in { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.view h2 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; max-width: 24ch; }
+.foot { margin-top: auto; padding-top: 40px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+.btn { display: inline-block; font-family: var(--mono); font-size: 12.5px; padding: 8px 14px; border: 1px solid var(--ink); text-decoration: none; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn.wood { color: var(--wood-text); border-color: var(--wood-dark); }
+.btn.wood:hover { color: #fff; filter: brightness(1.08); background-color: var(--wood); }
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.plain { text-decoration-color: var(--line); text-underline-offset: 3px; }
+.plain:hover { text-decoration-color: var(--wood); }
+
+/* ---- Work ---- */
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: start; }
+.work.single { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+.plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.plist button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; text-align: left; padding: 14px 12px 14px 14px; border-bottom: 1px solid var(--line); position: relative; }
+.plist button:hover, .plist button[aria-selected="true"] { background: var(--panel); }
+.plist button[aria-selected="true"]::before {
+  content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 6px;
+  background-color: var(--wood); background-image: var(--wood-v); background-size: var(--wood-tile-v);
+  box-shadow: var(--wood-bevel);
+}
+.plist b { font-family: var(--display); font-weight: 600; font-size: 17px; }
+.plist time { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; align-self: center; }
+.plist span { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.detail { display: grid; gap: 16px; }
+.detail-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.detail h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0; }
+.detail p { margin: 0; max-width: 58ch; }
+.shot { padding: 10px; }
+.shot-inner { position: relative; aspect-ratio: 16 / 10; max-width: 100%; background: var(--panel); display: grid; place-items: center; overflow: hidden; }
+/* The frame's lip casting a shadow onto the picture. */
+.shot-inner::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(20, 10, 2, .55), inset 0 3px 6px rgba(20, 10, 2, .4), inset 2px 0 4px rgba(20, 10, 2, .2); }
+
+/* ---- Picture frame: four mitered pieces of wood ----
+   The element itself is the two side pieces (vertical grain); ::before and ::after are the top and
+   bottom pieces (horizontal grain), cut to trapezoids so they meet the sides at 45° corners.
+   Light comes from the top left: top and left pieces lighter, bottom and right darker. */
+.shot.wood, .portrait.wood {
+  --fw: 10px;
+  position: relative;
+  padding: var(--fw);
+  background-color: var(--wood);
+  background-image:
+    linear-gradient(90deg, rgba(255, 228, 190, .2) 0 var(--fw), rgba(0, 0, 0, 0) var(--fw) calc(100% - var(--fw)), rgba(30, 15, 5, .3) calc(100% - var(--fw))),
+    var(--wood-v);
+  background-size: 100% 100%, var(--wood-tile-v);
+  box-shadow: 0 1px 0 rgba(40, 22, 8, .35), 0 3px 7px rgba(42, 35, 26, .25);
+}
+.shot.wood::before, .shot.wood::after, .portrait.wood::before, .portrait.wood::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-color: var(--wood);
+  background-size: 100% 100%, var(--wood-tile-h);
+}
+.shot.wood::before, .portrait.wood::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--fw)) var(--fw), var(--fw) var(--fw));
+  background-image: linear-gradient(180deg, rgba(255, 228, 190, .32), rgba(255, 228, 190, .1) var(--fw), rgba(0, 0, 0, 0) var(--fw)), var(--wood-h);
+}
+.shot.wood::after, .portrait.wood::after {
+  clip-path: polygon(var(--fw) calc(100% - var(--fw)), calc(100% - var(--fw)) calc(100% - var(--fw)), 100% 100%, 0 100%);
+  background-image: linear-gradient(0deg, rgba(30, 15, 5, .38), rgba(30, 15, 5, .14) var(--fw), rgba(0, 0, 0, 0) var(--fw)), var(--wood-h);
+  background-position: 0 0, 83px 57px; /* a different stretch of grain than the top piece */
+}
+.shot-inner svg { width: 78%; height: auto; }
+.shot-inner:has(img) { aspect-ratio: auto; }
+.shot-inner img { width: 100%; height: auto; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; font-size: 13.5px; margin: 0; }
+.meta dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 2px; }
+.meta dd { margin: 0; }
+
+/* ---- About ---- */
+.about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; align-items: start; }
+.about p { margin: 0 0 14px; max-width: 60ch; }
+.portrait { padding: 10px; }
+.portrait > div, .portrait img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; background: var(--panel); display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); box-shadow: 0 0 0 1px rgba(20, 10, 2, .55); }
+.skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.skills span { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); padding: 3px 9px; background: var(--panel); }
+
+/* ---- Experience ---- */
+.xp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 720px; }
+.xp li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.xp time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.xp b { font-family: var(--display); font-weight: 600; font-size: 17px; display: block; }
+.xp em { font-style: normal; color: var(--muted); font-size: 14px; }
+.xp p { margin: 6px 0 0; font-size: 14px; max-width: 56ch; }
+
+/* ---- Contact ---- */
+.contact { display: grid; gap: 22px; max-width: 560px; }
+.lede { margin: 0; color: var(--muted); max-width: 52ch; }
+.email { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.email a { text-decoration: none; }
+.email code { display: block; font-family: var(--mono); font-size: 17px; background: var(--panel); border: 1px solid var(--line); padding: 10px 16px; }
+.elsewhere-block { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.elsewhere-block .eyebrow { margin-bottom: 10px; }
+.elsewhere { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; font-size: 14px; margin: 0; }
+.elsewhere > div { display: contents; }
+.elsewhere dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 2px; }
+.elsewhere dd { margin: 0; }
+
+/* ---- Phone / narrow ---- */
+@media (max-width: 820px) {
+  .frame { grid-template-columns: 1fr; }
+  .rail { padding: 28px 16px 20px 28px; gap: 22px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail::before { width: 10px; }
+  nav { grid-auto-flow: column; justify-content: start; gap: 18px; overflow-x: auto; }
+  nav a { font-size: 15px; gap: 8px; }
+  nav a::before { width: 10px; }
+  nav a[aria-current="page"]::before { width: 16px; }
+  .rail-foot { display: none; }
+  .intro { max-width: 52ch; }
+  .main { height: auto; padding: 28px 16px 24px; overflow: visible; }
+  .work, .about { grid-template-columns: 1fr; }
+  .portrait { max-width: 200px; }
+  .xp li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view { animation: none; }
+  nav a::before { transition: none; }
+}
