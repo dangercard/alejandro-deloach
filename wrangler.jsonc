@@ -3,6 +3,11 @@
   // Must match the Worker's name in the Cloudflare dashboard
   "name": "alejandro-deloach",
   "compatibility_date": "2026-10-01",
+  // The addresses the site answers on. Cloudflare creates the DNS records and certificates on deploy.
+  "routes": [
+    { "pattern": "alejandrodeloach.com", "custom_domain": true },
+    { "pattern": "www.alejandrodeloach.com", "custom_domain": true }
+  ],
   "assets": {
     // What `npm run build` makes; public/_headers ends up in it and sets the response headers
     "directory": "./dist",
