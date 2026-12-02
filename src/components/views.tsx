@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { about, experience, projects, projectsPage, site, type Project } from '../data/content'
 import { BRAND_ICONS } from './brandIcons'
 import ProjectArt from './ProjectArt'
@@ -66,7 +66,18 @@ function ProjectDetail({ project }: { project: Project }) {
     <div className="detail">
       <div className="shot wood">
         <div className="shot-inner">
-          {project.image ? <img src={project.image} alt={`Screenshot of ${project.name}`} /> : <ProjectArt kind={project.art} />}
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`Screenshot of ${project.name}`}
+              width={project.imageSize?.[0]}
+              height={project.imageSize?.[1]}
+              fetchPriority="high"
+              decoding="async"
+            />
+          ) : (
+            <ProjectArt kind={project.art} />
+          )}
         </div>
       </div>
       <div className="detail-head">
@@ -102,8 +113,26 @@ function ProjectDetail({ project }: { project: Project }) {
   )
 }
 
+/** Once the page is idle, fetch the other screenshots so switching projects shows them instantly. */
+function usePreloadProjectImages() {
+  useEffect(() => {
+    const load = () => {
+      for (const p of projects) {
+        if (p.image) new Image().src = p.image
+      }
+    }
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(load, { timeout: 2000 })
+      return () => cancelIdleCallback(id)
+    }
+    const t = setTimeout(load, 500)
+    return () => clearTimeout(t)
+  }, [])
+}
+
 export function ProjectsView() {
   const [selected, setSelected] = useState(0)
+  usePreloadProjectImages()
   if (projects.length === 1) {
     return (
       <>

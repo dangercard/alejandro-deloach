@@ -15,8 +15,13 @@ export type Project = {
   role?: string
   stack?: string
   links: Link[]
-  /** Path to a screenshot in /public (e.g. "/projects/el-yunque.png"). Falls back to `art` when missing. */
+  /**
+   * Path to a screenshot in /public (e.g. "/projects/el-yunque.webp"). Falls back to `art` when missing.
+   * Use WebP about 1000 px wide: it shows at ~500 px, and twice that stays sharp on high-density screens.
+   */
   image?: string
+  /** The screenshot's width and height in pixels, so the page saves its space before it loads. */
+  imageSize?: [number, number]
   art: ArtKind
 }
 
@@ -39,7 +44,7 @@ export const site = {
   /** Served from public/resume.pdf. Set to null to hide the button. */
   resumeUrl: '/resume.pdf' as string | null,
   /** Put a photo in public/ and set this to its path, or leave null for the placeholder. */
-  portrait: '/portrait.png' as string | null,
+  portrait: '/portrait.webp' as string | null,
   /** The unedited photo, shown when hovering or tapping the portrait. Set to null to turn that off. */
   portraitOriginal: '/portrait-photo.jpg' as string | null,
   elsewhere: [
@@ -76,7 +81,8 @@ export const projects: Project[] = [
     role: 'Solo project',
     stack: 'Astro, iNaturalist API, Cloudflare Pages, GitHub Actions',
     links: [{ label: 'Visit site', href: 'https://elyunquewildlife.com' }],
-    image: '/projects/el-yunque-wildlife.png',
+    image: '/projects/el-yunque-wildlife.webp',
+    imageSize: [1000, 539],
     art: 'trail',
   },
   {
@@ -88,7 +94,8 @@ export const projects: Project[] = [
     role: 'Solo project',
     stack: 'React, TypeScript, MapLibre GL, NOAA IBTrACS data, Cloudflare Workers, GitHub Actions',
     links: [{ label: 'Visit site', href: 'https://stormtrails.com' }],
-    image: '/projects/storm-trails.png',
+    image: '/projects/storm-trails.webp',
+    imageSize: [1000, 539],
     art: 'line',
   },
   {
@@ -100,7 +107,8 @@ export const projects: Project[] = [
     role: 'Solo project',
     stack: 'React, TypeScript, Canvas, Web Workers, Cloudflare Workers',
     links: [{ label: 'Visit site', href: 'https://pixelscape.app' }],
-    image: '/projects/pixelscape.png',
+    image: '/projects/pixelscape.webp',
+    imageSize: [1000, 525],
     art: 'grid',
   },
 ]
