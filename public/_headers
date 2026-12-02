@@ -1,0 +1,13 @@
+# Cloudflare: headers for every response (https://developers.cloudflare.com/workers/static-assets/headers/)
+
+# The page loads only its own files, plus fonts from Google Fonts. Images may also be data: URLs,
+# because the wood-grain texture is drawn in the browser and used as one.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Built files have their content's hash in the name, so they never change
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
