@@ -10,7 +10,11 @@ export default function Rail<T extends string>({ views, current, onSelect }: Pro
   return (
     <aside className="rail">
       <header>
-        <h1 className="name">{site.name}</h1>
+        <h1 className="name">
+          {site.name.split(' ').map((word, i) => (
+            <span key={i}>{word} </span>
+          ))}
+        </h1>
         <p className="role">{site.role}</p>
         <p className="intro">{site.intro}</p>
       </header>

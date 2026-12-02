@@ -1,13 +1,54 @@
 import { useState } from 'react'
-import { about, experience, projects, site, type Project } from '../data/content'
+import { about, experience, projects, projectsPage, site, type Project } from '../data/content'
+import { BRAND_ICONS } from './brandIcons'
 import ProjectArt from './ProjectArt'
 
-function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
+function Heading({ eyebrow, title, lede }: { eyebrow: string; title: string; lede?: string }) {
   return (
     <div>
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
+      {lede && <p className="heading-lede">{lede}</p>}
     </div>
+  )
+}
+
+/** Pixel portrait that turns into the original photo on hover (or tap, on touch screens). */
+function Portrait() {
+  const [showOriginal, setShowOriginal] = useState(false)
+
+  if (!site.portrait) {
+    return (
+      <div className="portrait wood">
+        <div>Your photo</div>
+      </div>
+    )
+  }
+  if (!site.portraitOriginal) {
+    return (
+      <div className="portrait wood">
+        <img src={site.portrait} alt={site.name} />
+      </div>
+    )
+  }
+  return (
+    <figure className="portrait-fig">
+      <button
+        type="button"
+        className={`portrait wood swap${showOriginal ? ' is-original' : ''}`}
+        aria-pressed={showOriginal}
+        aria-label="Show the original photo"
+        onClick={() => setShowOriginal((v) => !v)}
+      >
+        <span className="portrait-stack">
+          <img src={site.portrait} alt={`${site.name}, pixel-art portrait`} aria-hidden={showOriginal} />
+          <img className="original" src={site.portraitOriginal} alt={`${site.name}, original photo`} aria-hidden={!showOriginal} />
+        </span>
+      </button>
+      <figcaption>
+        Edited with <a href="https://pixelscape.app" target="_blank" rel="noreferrer">Pixelscape</a>. Hover or tap for the original.
+      </figcaption>
+    </figure>
   )
 }
 
@@ -66,7 +107,7 @@ export function ProjectsView() {
   if (projects.length === 1) {
     return (
       <>
-        <Heading eyebrow="Projects" title="Things I've built" />
+        <Heading eyebrow="Projects" title={projectsPage.heading} lede={projectsPage.lede} />
         <div className="work single">
           <ProjectDetail project={projects[0]} />
         </div>
@@ -75,7 +116,7 @@ export function ProjectsView() {
   }
   return (
     <>
-      <Heading eyebrow="Projects" title="Things I've built" />
+      <Heading eyebrow="Projects" title={projectsPage.heading} lede={projectsPage.lede} />
       <div className="work">
         <ul className="plist" role="listbox" aria-label="Projects">
           {projects.map((p, i) => (
@@ -84,6 +125,7 @@ export function ProjectsView() {
                 <b>{p.name}</b>
                 {p.year && <time>{p.year}</time>}
                 <span>{p.summary}</span>
+                {p.highlights && p.highlights.length > 0 && <small className="hl">{p.highlights.join(' · ')}</small>}
               </button>
             </li>
           ))}
@@ -99,9 +141,7 @@ export function AboutView() {
     <>
       <Heading eyebrow="About" title={about.heading} />
       <div className="about">
-        <div className="portrait wood">
-          {site.portrait ? <img src={site.portrait} alt={site.name} /> : <div>Your photo</div>}
-        </div>
+        <Portrait />
         <div>
           {about.paragraphs.filter(Boolean).map((p) => (
             <p key={p}>{p}</p>
@@ -114,18 +154,24 @@ export function AboutView() {
           {site.elsewhere.length > 0 && (
             <div className="elsewhere-block">
               <p className="eyebrow">Find me online</p>
-              <dl className="elsewhere">
-                {site.elsewhere.map((l) => (
-                  <div key={l.label}>
-                    <dt>{l.label}</dt>
-                    <dd>
-                      <ExtLink href={l.href} className="plain">
-                        {l.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                      </ExtLink>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <ul className="socials">
+                {site.elsewhere.map((l) => {
+                  const icon = BRAND_ICONS[l.label.toLowerCase()]
+                  return (
+                    <li key={l.label}>
+                      <a className="social" href={l.href} target="_blank" rel="noreferrer" aria-label={l.label} title={l.label}>
+                        {icon ? (
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d={icon} />
+                          </svg>
+                        ) : (
+                          l.label
+                        )}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           )}
         </div>
@@ -143,7 +189,10 @@ export function ExperienceView() {
           <li key={x.when + x.title}>
             <time>{x.when}</time>
             <div>
-              <b>{x.title}</b>
+              <div className="xp-title">
+                <b>{x.title}</b>
+                {x.label && <span className="tag">{x.label}</span>}
+              </div>
               <em>{x.org}</em>
               {x.text && <p>{x.text}</p>}
             </div>
