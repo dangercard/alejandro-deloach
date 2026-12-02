@@ -1,6 +1,7 @@
 # Alejandro Deloach · Portfolio
 
 My portfolio site: projects, about, work experience and contact, on one screen with a nav that swaps panels.
+Live at [alejandrodeloach.com](https://alejandrodeloach.com).
 
 React + TypeScript + Vite, no other runtime dependencies.
 
